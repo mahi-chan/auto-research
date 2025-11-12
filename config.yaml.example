@@ -1,0 +1,117 @@
+# Auto-Research Configuration
+
+# LLM Settings
+llm:
+  provider: "openai"  # Options: openai, anthropic, ollama
+  model: "gpt-4-turbo-preview"  # or claude-3-opus-20240229, llama2, etc.
+  api_key: "your-api-key-here"  # Or set OPENAI_API_KEY env var
+  temperature: 0.7
+  max_tokens: 4096
+
+  # For local models (Ollama)
+  ollama:
+    base_url: "http://localhost:11434"
+    model: "llama2"
+
+# Paper Processing
+papers:
+  download_dir: "papers"
+  supported_sources:
+    - arxiv
+    - pdf
+    - url
+  max_pages: 50  # Skip papers longer than this
+
+# Summarization Settings
+summarization:
+  extract_sections:
+    - abstract
+    - introduction
+    - methods
+    - experiments
+    - results
+    - datasets
+    - code
+  generate_keywords: true
+  min_summary_length: 200
+  max_summary_length: 2000
+
+# Code Generation
+code_generation:
+  output_dir: "experiments"
+  frameworks:
+    - pytorch
+    - tensorflow
+    - scikit-learn
+  include_tests: true
+  include_logging: true
+  style_guide: "pep8"
+
+# Experiment Runner
+experiments:
+  sandbox: true  # Run in isolated environment
+  timeout: 3600  # seconds (1 hour)
+  max_concurrent: 2
+  auto_install_deps: true
+  gpu_enabled: false
+  resources:
+    max_memory: "8GB"
+    max_cpu: 4
+
+  # Experiment tracking
+  tracking:
+    backend: "mlflow"  # Options: mlflow, wandb, local
+    experiment_name: "auto-research"
+
+# Result Analysis
+analysis:
+  metrics:
+    - accuracy
+    - loss
+    - f1_score
+    - training_time
+    - memory_usage
+  generate_plots: true
+  compare_baselines: true
+
+# Refinement Settings
+refinement:
+  enabled: true
+  max_iterations: 5
+  improvement_threshold: 0.05  # 5% improvement to continue
+  strategies:
+    - hyperparameter_tuning
+    - data_augmentation
+    - architecture_search
+    - feature_engineering
+
+# Suggestion Engine
+suggestions:
+  enabled: true
+  areas:
+    - data_quality
+    - model_architecture
+    - training_process
+    - evaluation_metrics
+    - reproducibility
+  provide_references: true  # Include paper citations
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  output_dir: "logs"
+  log_to_file: true
+  log_to_console: true
+
+# Safety and Limits
+safety:
+  max_cost_per_run: 50.0  # USD (for API calls)
+  require_confirmation: false  # Ask before running experiments
+  allowed_operations:
+    - read_files
+    - write_files
+    - execute_code
+    - install_packages
+  blocked_operations:
+    - system_commands
+    - network_access  # Except for paper fetching
